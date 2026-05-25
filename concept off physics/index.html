@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Concept Of Physics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f5f7fb;
+      color:#111;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      background:#001f5c;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    nav h1{
+      color:#fff;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#fff;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ffd700;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      padding:40px;
+    }
+
+    .hero-content img{
+      width:220px;
+      border-radius:15px;
+      border:5px solid #fff;
+      margin-bottom:20px;
+      animation:float 3s infinite ease-in-out;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+      100%{transform:translateY(0);}
+    }
+
+    .hero h2{
+      font-size:60px;
+      margin-bottom:10px;
+      color:#ffd700;
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#ffd700;
+      color:#000;
+      font-weight:600;
+      text-decoration:none;
+      border-radius:40px;
+      transition:.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#fff;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:80px 8%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:40px;
+      color:#001f5c;
+      margin-bottom:50px;
+    }
+
+    /* ABOUT */
+
+    .about{
+      display:flex;
+      gap:50px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .about img{
+      width:350px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text h3{
+      font-size:35px;
+      margin-bottom:20px;
+      color:#001f5c;
+    }
+
+    .about-text p{
+      line-height:1.8;
+      font-size:17px;
+    }
+
+    /* COURSES */
+
+    .course-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .course{
+      background:#fff;
+      padding:35px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      transition:.4s;
+    }
+
+    .course:hover{
+      transform:translateY(-10px);
+    }
+
+    .course h3{
+      color:#001f5c;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    /* CONTACT */
+
+    .contact-box{
+      background:#001f5c;
+      color:#fff;
+      padding:50px;
+      border-radius:25px;
+      text-align:center;
+    }
+
+    .contact-box h3{
+      font-size:35px;
+      margin-bottom:25px;
+      color:#ffd700;
+    }
+
+    .contact-box p{
+      margin:10px 0;
+      font-size:18px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#000814;
+      color:#fff;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      color:#fff;
+      width:65px;
+      height:65px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:35px;
+      text-decoration:none;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .hero h2{
+        font-size:38px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .about{
+        flex-direction:column;
+      }
+
+      .about img{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <h1>Concept Of Physics</h1>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <img src="logo/Screenshot 2026-05-25 162447.jpeg" alt="Concept Of Physics">
+
+      <h2>Concept Of Physics</h2>
+
+      <p>
+        It's Complete Solution Of Physics
+      </p>
+
+      <p>
+        XIth | XIIth | NEET | JEE Main | B.Sc(H&S)
+      </p>
+
+      <a href="tel:9572889831" class="btn">
+        Call Now
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="title">About Faculty</h2>
+
+    <div class="about">
+
+      <img src="ranjeet sir/sir.jpeg" alt="Ranjeet Sir">
+
+      <div class="about-text">
+
+        <h3>Ranjeet Kumar Singh</h3>
+
+        <p>
+          Concept Of Physics is one of the best coaching institutes
+          for Physics preparation. Classes are available for XIth,
+          XIIth, NEET, JEE Main and B.Sc students.
+        </p>
+
+        <br>
+
+        <p>
+          Medium available in both Hindi and English with quality
+          teaching, conceptual learning and excellent results.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COURSES -->
+
+  <section id="courses">
+
+    <h2 class="title">Our Courses</h2>
+
+    <div class="course-container">
+
+      <div class="course">
+        <h3>XIth</h3>
+        <p>Complete Physics Preparation</p>
+      </div>
+
+      <div class="course">
+        <h3>XIIth</h3>
+        <p>Board + Competitive Preparation</p>
+      </div>
+
+      <div class="course">
+        <h3>NEET</h3>
+        <p>Medical Entrance Physics</p>
+      </div>
+
+      <div class="course">
+        <h3>JEE Main</h3>
+        <p>Engineering Entrance Preparation</p>
+      </div>
+
+      <div class="course">
+        <h3>B.Sc(H&S)</h3>
+        <p>Advanced Physics Concepts</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <h2 class="title">Achievements & Gallery</h2>
+
+    <div class="gallery">
+
+      <img src="images/award.jpeg">
+      <img src="images/cons.jpeg">
+      <img src="consc.jpeg">
+      <img src="images/consc.jpeg">
+      <img src="images/topper.jpeg">
+      <img src="images/paper.jpeg">
+      <img src="images/maddel.jpeg">
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="contact-box">
+
+      <h3>Contact Us</h3>
+
+      <p><strong>Phone:</strong> 9572889831</p>
+
+      <p><strong>Email:</strong> ranjeetkr3447@gmail.com</p>
+
+      <p>
+        <strong>Address:</strong>
+        Main Road Bibiganj, Chitrakut Nagar road No-07,
+        Near Sahi Gaushala, Muzaffarpur
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 Concept Of Physics | All Rights Reserved
+    </p>
+
+    <p>
+      Designed By Zeeshan
+    </p>
+
+  </footer>
+
+  <!-- WHATSAPP -->
+
+  <a
+    class="whatsapp"
+    href="https://wa.me/919572889831"
+    target="_blank"
+  >
+    ☎
+  </a>
+
+</body>
+</html>
